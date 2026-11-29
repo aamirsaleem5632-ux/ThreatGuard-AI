@@ -140,21 +140,21 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-screen bg-[#030705] text-white cyber-grid-pattern flex flex-col">
         {/* Public Marketing Header with Obsidian Purple theme + Language Selector */}
-        <header className="h-20 border-b border-purple-500/15 bg-[#030705]/85 backdrop-blur-xl sticky top-0 z-50 px-4 xl:px-10 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center space-x-3 group shrink-0">
-            <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-[#08130B] border border-purple-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(104,166,109,0.25)] group-hover:border-purple-500/50 transition-colors shrink-0">
-              <ShieldAlert className="w-5 h-5 xl:w-6 xl:h-6 text-purple-400" />
+        <header className="h-20 border-b border-purple-500/15 bg-[#030705]/85 backdrop-blur-xl sticky top-0 z-50 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 w-full max-w-full overflow-x-clip">
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-3 group shrink-0 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#08130B] border border-purple-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(104,166,109,0.25)] group-hover:border-purple-500/50 transition-colors shrink-0">
+              <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400" />
             </div>
             <div className="min-w-0">
-              <span className="font-bold text-base xl:text-lg text-white tracking-wider flex items-center gap-1.5 whitespace-nowrap">
-                THREATGUARD <span className="text-purple-300 text-xs font-mono bg-purple-950/60 px-1.5 py-0.5 rounded border border-purple-500/30">AI</span>
+              <span className="font-bold text-sm sm:text-base text-white tracking-wider flex items-center gap-1 whitespace-nowrap">
+                THREATGUARD <span className="text-purple-300 text-[10px] sm:text-xs font-mono bg-purple-950/60 px-1 py-0.5 rounded border border-purple-500/30">AI</span>
               </span>
-              <p className="hidden sm:block text-[11px] text-zinc-400 font-mono whitespace-nowrap">Autonomous Threat Intelligence</p>
+              <p className="hidden 2xl:block text-[11px] text-zinc-400 font-mono whitespace-nowrap">Autonomous Threat Intelligence</p>
             </div>
           </Link>
 
           {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-mono mx-2">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-xs font-mono mx-1">
             <Link href="/" className={`whitespace-nowrap hover:text-purple-300 transition-colors ${pathname === '/' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
               {t('nav.home', 'Home')}
             </Link>
