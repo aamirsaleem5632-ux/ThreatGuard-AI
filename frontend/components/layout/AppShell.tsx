@@ -19,7 +19,9 @@ import {
   Bot,
   Radar,
   LogOut,
-  User as UserIcon
+  User as UserIcon,
+  Menu,
+  X
 } from 'lucide-react';
 
 const MARKETING_ROUTES = [
@@ -61,6 +63,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   const [isQuickInvestigateOpen, setIsQuickInvestigateOpen] = useState(false);
   const [showIntelRail, setShowIntelRail] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isMarketingMenuOpen, setIsMarketingMenuOpen] = useState(false);
 
   const isMarketing = MARKETING_ROUTES.some(
     (route) =>
@@ -137,43 +140,43 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-screen bg-[#030705] text-white cyber-grid-pattern flex flex-col">
         {/* Public Marketing Header with Obsidian Purple theme + Language Selector */}
-        <header className="h-20 border-b border-purple-500/15 bg-[#030705]/85 backdrop-blur-xl sticky top-0 z-50 px-6 lg:px-12 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 rounded-xl bg-[#08130B] border border-purple-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(104,166,109,0.25)] group-hover:border-purple-500/50 transition-colors">
-              <ShieldAlert className="w-6 h-6 text-purple-400" />
+        <header className="h-20 border-b border-purple-500/15 bg-[#030705]/85 backdrop-blur-xl sticky top-0 z-50 px-4 xl:px-10 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center space-x-3 group shrink-0">
+            <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-[#08130B] border border-purple-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(104,166,109,0.25)] group-hover:border-purple-500/50 transition-colors shrink-0">
+              <ShieldAlert className="w-5 h-5 xl:w-6 xl:h-6 text-purple-400" />
             </div>
-            <div>
-              <span className="font-bold text-lg text-white tracking-wider flex items-center gap-1.5">
+            <div className="min-w-0">
+              <span className="font-bold text-base xl:text-lg text-white tracking-wider flex items-center gap-1.5 whitespace-nowrap">
                 THREATGUARD <span className="text-purple-300 text-xs font-mono bg-purple-950/60 px-1.5 py-0.5 rounded border border-purple-500/30">AI</span>
               </span>
-              <p className="text-[11px] text-zinc-400 font-mono">Autonomous Threat Intelligence</p>
+              <p className="hidden sm:block text-[11px] text-zinc-400 font-mono whitespace-nowrap">Autonomous Threat Intelligence</p>
             </div>
           </Link>
 
           {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-6 text-xs font-mono">
-            <Link href="/" className={`hover:text-purple-300 transition-colors ${pathname === '/' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-mono mx-2">
+            <Link href="/" className={`whitespace-nowrap hover:text-purple-300 transition-colors ${pathname === '/' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
               {t('nav.home', 'Home')}
             </Link>
-            <Link href="/platform" className={`hover:text-purple-300 transition-colors ${pathname === '/platform' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
-              {t('nav.platform', 'Platform Overview')}
+            <Link href="/platform" className={`whitespace-nowrap hover:text-purple-300 transition-colors ${pathname === '/platform' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
+              {t('nav.platform', 'Platform')}
             </Link>
-            <Link href="/solutions" className={`hover:text-purple-300 transition-colors ${pathname === '/solutions' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
+            <Link href="/solutions" className={`whitespace-nowrap hover:text-purple-300 transition-colors ${pathname === '/solutions' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
               {t('nav.solutions', '12 Domains')}
             </Link>
-            <Link href="/ai-security" className={`hover:text-purple-300 transition-colors ${pathname === '/ai-security' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
-              {t('nav.aiSecurity', 'Agentic AI & MCP')}
+            <Link href="/ai-security" className={`whitespace-nowrap hover:text-purple-300 transition-colors ${pathname === '/ai-security' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
+              {t('nav.aiSecurity', 'Agentic AI')}
             </Link>
-            <Link href="/threat-intel" className={`hover:text-purple-300 transition-colors ${pathname === '/threat-intel' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
+            <Link href="/threat-intel" className={`whitespace-nowrap hover:text-purple-300 transition-colors ${pathname === '/threat-intel' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
               {t('nav.threatIntel', 'Threat Intel')}
             </Link>
-            <Link href="/architecture" className={`hover:text-purple-300 transition-colors ${pathname === '/architecture' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
+            <Link href="/architecture" className={`whitespace-nowrap hover:text-purple-300 transition-colors ${pathname === '/architecture' ? 'text-purple-300 font-bold' : 'text-zinc-400'}`}>
               {t('nav.architecture', 'Architecture')}
             </Link>
           </nav>
 
-          {/* Action CTAs + Top-Right Language Selector */}
-          <div className="flex items-center space-x-3">
+          {/* Action CTAs + Top-Right Language Selector + Mobile Menu Button */}
+          <div className="flex items-center gap-2 xl:gap-3 shrink-0">
             {isAuthenticated ? (
               <>
                 <Link
@@ -195,23 +198,23 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
               <>
                 <Link
                   href="/login"
-                  className="px-3.5 py-2 rounded-lg text-xs font-mono text-zinc-300 hover:text-purple-300 transition-colors whitespace-nowrap"
+                  className="hidden md:inline-flex px-2.5 xl:px-3 py-2 rounded-lg text-xs font-mono text-zinc-300 hover:text-purple-300 transition-colors whitespace-nowrap"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/register"
-                  className="px-3.5 py-2 rounded-lg text-xs font-mono text-zinc-300 hover:text-purple-300 transition-colors whitespace-nowrap"
+                  className="hidden md:inline-flex px-2.5 xl:px-3 py-2 rounded-lg text-xs font-mono text-zinc-300 hover:text-purple-300 transition-colors whitespace-nowrap"
                 >
                   Register
                 </Link>
               </>
             )}
 
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="hidden sm:block">
               <Link
                 href="/command-center"
-                className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-900/40 via-violet-800/20 to-transparent hover:from-purple-800/50 hover:to-violet-700/30 text-purple-200 border border-purple-500/30 text-xs font-mono font-semibold shadow-[0_0_15px_rgba(147,51,234,0.2)] transition-all"
+                className="flex items-center space-x-2 px-3 xl:px-4 py-2 rounded-lg bg-gradient-to-r from-purple-900/40 via-violet-800/20 to-transparent hover:from-purple-800/50 hover:to-violet-700/30 text-purple-200 border border-purple-500/30 text-xs font-mono font-semibold shadow-[0_0_15px_rgba(147,51,234,0.2)] transition-all"
               >
                 <span className="whitespace-nowrap">{t('nav.commandCenter', 'Launch SOC Command')}</span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -220,8 +223,60 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
 
             {/* Top-Right Language Selector */}
             <LanguageSelector />
+
+            {/* Mobile Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setIsMarketingMenuOpen((prev) => !prev)}
+              className="lg:hidden p-2 rounded-lg border border-purple-500/25 bg-[#08130B] text-zinc-200 hover:text-purple-300 hover:border-purple-500/50 transition-colors"
+              aria-label="Toggle navigation menu"
+              aria-expanded={isMarketingMenuOpen}
+            >
+              {isMarketingMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </header>
+
+        {/* Mobile Marketing Drawer */}
+        {isMarketingMenuOpen && (
+          <div className="lg:hidden border-b border-purple-500/20 bg-[#050a07]/95 backdrop-blur-xl px-4 py-4 space-y-2 sticky top-20 z-40">
+            <nav className="flex flex-col space-y-1 text-xs font-mono">
+              <Link href="/" onClick={() => setIsMarketingMenuOpen(false)} className={`px-3 py-2 rounded-lg ${pathname === '/' ? 'bg-purple-950/50 text-purple-300 font-bold' : 'text-zinc-300 hover:bg-white/5'}`}>
+                {t('nav.home', 'Home')}
+              </Link>
+              <Link href="/platform" onClick={() => setIsMarketingMenuOpen(false)} className={`px-3 py-2 rounded-lg ${pathname === '/platform' ? 'bg-purple-950/50 text-purple-300 font-bold' : 'text-zinc-300 hover:bg-white/5'}`}>
+                {t('nav.platform', 'Platform')}
+              </Link>
+              <Link href="/solutions" onClick={() => setIsMarketingMenuOpen(false)} className={`px-3 py-2 rounded-lg ${pathname === '/solutions' ? 'bg-purple-950/50 text-purple-300 font-bold' : 'text-zinc-300 hover:bg-white/5'}`}>
+                {t('nav.solutions', '12 Domains')}
+              </Link>
+              <Link href="/ai-security" onClick={() => setIsMarketingMenuOpen(false)} className={`px-3 py-2 rounded-lg ${pathname === '/ai-security' ? 'bg-purple-950/50 text-purple-300 font-bold' : 'text-zinc-300 hover:bg-white/5'}`}>
+                {t('nav.aiSecurity', 'Agentic AI')}
+              </Link>
+              <Link href="/threat-intel" onClick={() => setIsMarketingMenuOpen(false)} className={`px-3 py-2 rounded-lg ${pathname === '/threat-intel' ? 'bg-purple-950/50 text-purple-300 font-bold' : 'text-zinc-300 hover:bg-white/5'}`}>
+                {t('nav.threatIntel', 'Threat Intel')}
+              </Link>
+              <Link href="/architecture" onClick={() => setIsMarketingMenuOpen(false)} className={`px-3 py-2 rounded-lg ${pathname === '/architecture' ? 'bg-purple-950/50 text-purple-300 font-bold' : 'text-zinc-300 hover:bg-white/5'}`}>
+                {t('nav.architecture', 'Architecture')}
+              </Link>
+            </nav>
+            <div className="pt-2 border-t border-purple-500/15 flex flex-wrap gap-2">
+              {!isAuthenticated && (
+                <>
+                  <Link href="/login" onClick={() => setIsMarketingMenuOpen(false)} className="px-3 py-2 rounded-lg text-xs font-mono text-zinc-200 border border-purple-500/20">
+                    Sign In
+                  </Link>
+                  <Link href="/register" onClick={() => setIsMarketingMenuOpen(false)} className="px-3 py-2 rounded-lg text-xs font-mono text-zinc-200 border border-purple-500/20">
+                    Register
+                  </Link>
+                </>
+              )}
+              <Link href="/command-center" onClick={() => setIsMarketingMenuOpen(false)} className="flex-1 text-center px-3 py-2 rounded-lg bg-purple-900/40 text-purple-200 border border-purple-500/30 text-xs font-mono font-semibold">
+                {t('nav.commandCenter', 'Launch SOC Command')} →
+              </Link>
+            </div>
+          </div>
+        )}
 
         {/* Marketing Page Content */}
         <main className="flex-1">
